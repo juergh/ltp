@@ -1,0 +1,491 @@
+* VERSION_CANONICAL = 20250710
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Thu Jul 10 12:49:58 2025 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 c9e5b1e508
+
+    Rebased on top of upstream head commit:
+    c9e5b1e508 doc: old: Update TST_SR_IGNORE_ERR description
+
+    Update Note:
+      * This update fixes the following issues:
+        - LP: #2110303 plucky ubuntu_ltp_syscalls:setsockopt10 failure due to removed tls socket disconnect feature
+          (this is the same failure with ubuntu_ltp_cve/cve-2023-0461 as well)
+        - LP: #1966417 memcontrol04 in ubuntu_ltp_controllers failed on J-azure (Low events in F)
+      * This update has revealed the following issues:
+        - LP: #2093235 hugemmap34 from ubuntu_ltp_stable/hugetlb failed on B/F/J PowerPC
+        - LP: #2093139 listmount04 from ubuntu_ltp_syscalls failed on Noble
+        - LP: #2116171 hugemmap05 from ubuntu_ltp_stable/hugetlb failed with 5.15 on AWS a1.xlarge
+      * sru-trusty branch is not be updated.
+      * The UBUNTU: SAUCE: gethostname: Fix ENAMETOOLONG on 64 character hostnames has been
+        applied upstream therefore the SAUCE patch has been dropped.
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20250114
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Tue Jan 14 17:31:07 2025 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 48dda81b15
+
+    Rebased on top of upstream head commit:
+    48dda81b15 ima_setup.sh: Quit testing when failed to get digest
+
+    Update Note:
+      * This update fixes the following issues:
+        - LP: #2092274 CONFIG_MODULE_SIG_FORCE can make tests fail
+        - LP: #2093865 setsockopt06 and writev03 from ubuntu_ltp_syscalls timeout on N/O
+        - LP: #2084410 sched:starvation - TFAIL: Scheduller starvation reproduced
+        - LP: # #2089809 logrotate_sh in commands of ubuntu_ltp_stable failed
+      * This update has revealed the following issues:
+        - LP: #2093235 hugemmap34 from ubuntu_ltp_stable/hugetlb failed on B/F/J PowerPC
+        - LP: #2093139 listmount04 from ubuntu_ltp_syscalls failed on Noble
+      * sru-trusty branch is not be updated.
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20241004
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Fri Oct 4 10:55:34 2024 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 60f81419c4
+
+    Rebased on top of upstream head commit:
+    60f81419c4 LTP 20240930
+
+    Update Note:
+      * This update fixes the following issues:
+        - LP: #2025638 cgroup_core02 in ubuntu_ltp_controller failed on J-5.15 s390x
+        - LP: #2070330 mm:kallsyms from ubuntu_ltp failed
+        - LP: #2078315 creat07, execve04, ioctl_loop02, ioctl_loop06, ioctl_loop07 from ubuntu_ltp_syscalls failed on N-OEM-6.11
+        - Build issue on Oracular
+      * This update is known to have the following issues:
+        - LP: #2083180 ioctl_ficlone03 from ubuntu_ltp_syscalls failed on Bionic when testing xfs/btrfs
+        - LP: #2083183 landlock04 from ubuntu_ltp_syscalls failed on Jammy (TBROK: landlock_add_rule)
+        - LP: #2083185 landlock07 from ubuntu_ltp_syscalls failed on Noble
+        - LP: #2083220 cgroup_fj_function_cpuset and cgroup_fj_stress_cpuset* failed on Jammy with TWARN
+        - LP: #2083687 cachestat03 from ubuntu_ltp_syscalls failed on B-KVM
+      * sru-trusty branch is not be updated.
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20240618
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Tue Jun 18 17:29:52 2024 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 8f21ebba42
+
+    Rebased on top of upstream head commit:
+    8f21ebba42 LTP 20240524
+
+    Update Note:
+      * This update fixes the following issues (on some releases)
+        - LP: #2067648 io_control01 in ubuntu_ltp_controllers fails on Noble
+        - LP: #2023564 cve-2018-13405 / creat09 - test failed on XFS (Setgid bit is set)
+        - LP: #2023566 openat04 - test failed on EXT2, EXT3, EXT4, BTRFS (Setgid bit is set)
+        - LP: #2057747 swapon01 - TBROK Test killed on ext2
+        - LP: #2055536 keyctl05 - TFAIL: unexpected error adding 'dns_resolver' key: EINVAL (22)
+        - LP: #2045890 fallocate06 - Case 3 in fallocate06 for btrfs (Fill FS: no; Use copy on write: yes) failed with 6.5 PowerPC and 64k ARM64'
+      * This update is known to have the following issues:
+        - LP: #2068692 logrotate_sh in commands of ubuntu_ltp_stable failed with "Failed to create a compressed file"
+        - LP: #2069791 shmat04 from ubuntu_ltp_syscalls failed on M-6.5 (TFAIL: shmid_ds.shm_nattch (1) != 0 (0))
+        - LP: #2069823 msgstress01 from ubuntu_ltp_syscalls failed with WARNING on ARM64 (TWARN: Out of runtime during forking...)
+      * This update includes a SAUCE patch for logrotate_sh failure (LP: #2068692)
+        it has landed upstream and will be merged in the future:
+        - UBUNTU: SAUCE: logrotate: fix permission issue for test2
+      * LTP upstream bumps minimum supported kernel to 4.4 since 20240524,
+        therefore sru-trusty will not be updated.
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20240313
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Mon Mar 18 13:33:28 2024 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 cbc2d05684
+
+    Rebased on top of upstream head commit:
+    cbc2d05684 mkdir03: Convert docs to docparse
+
+    Update Note:
+      * This update fixes the following issues
+        - Build issue on Noble (was using a patch cherry-picked by juergh)
+        - LP: #2045968 mmap04 from ubuntu_ltp_syscalls failed with T-lts
+        - LP: #1860518 quotactl06 from ubuntu_ltp_syscalls failed on AWS T-4.4
+        - LP: #2055536 keyctl05 from ubuntu_ltp_syscalls failed on J-oem-6.1
+      * This update is known to have the following issues:
+        - LP: #2057747 swapon01 from ubuntu_ltp_syscalls failed with TBROK Test killed on ext2
+        - LP: #2057485 splice07 from ubuntu_ltp_syscalls failed with 3.13 / 4.4
+        - LP: #2057734 proc_sched_rt01 from ubuntu_ltp failed
+        - LP: #2055536 keyctl05 from ubuntu_ltp_syscalls failed on J-oem-6.1 (6.5 and its variants)
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20231214
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Thu Dec 14 10:51:59 2023 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 776b579848
+
+    Rebased on top of upstream head commit:
+    776b579848 rwtest: Remove df symlink check
+
+    Update Note:
+      * This update fixes the following issues
+        - LP: #2044510 memcontrol02, memcontrol03, memcontrol04 in ubuntu_ltp_controllers failed with "filesystem must be larger than 300MB." when testing XFS
+        - LP: #2023561 cgroup in ubuntu_ltp_controllers failed with J-oracle (TBROK: 'tst_cgctl require' exited)
+        - LP: #1986636 cpuset tests in ubuntu_ltp_controllers failed with "Could not mount cgroup filesystem with cpuset on /dev/cpuset"
+        - LP: #2024161 fs_fill in fs from ubuntu_ltp reports TBROK on XFS
+        - LP: #2023749 fanotify14 in ubuntu_ltp_syscalls failed with F-oracle (TFAIL: fanotify_init(tc->init.flags, O_RDONLY) failed: EINVAL (22))
+      * This update is known to have the following issues:
+        - LP: #2046148 pkey01, futex_wake04 and memfd_create03 from ubuntu_ltp_syscalls failed with kvm kernel (Fail to open /proc/sys/vm/compact_memory for writing)
+        - LP: #2046096 ioctl01 from ubuntu_ltp_syscalls failed on PowerPC with 4.15+ (termios test timeout)
+        - LP: #2045968 mmap04 from ubuntu_ltp_syscalls failed with T-lts
+        - LP: #2045967 pipe15 from ubuntu_ltp_syscalls failed with T-lts / X
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20230628
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Wed Jun 28 19:17:19 2023 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 3ebc2dfa85
+
+    Rebased on top of upstream head commit:
+    3ebc2dfa85 LTP 20230516
+
+    Update Note:
+      * This update fixes the following issues:
+        - LP: #2020149 preadv203, preadv203_64 in ubuntu_ltp_syscalls failed K-5.19 with TBROK on xfs
+        - LP: #2012275 df01_xfs_sh and mkfs01_xfs_sh: Filesystem must be larger than 300MB
+        - LP: #2009647 keyctl09 in ubuntu_ltp_syscalls failed on K-5.19
+        - LP: #1995617 statx04 in ubuntu_ltp_syscalls failed with J-OEM-6.0
+        - LP: #1995582 ioctl03 in ubuntu_ltp_syscalls failed with J-OEM-6.0
+        - LP: #1986638 cpuset_regression_test in ubuntu_ltp_controllers failed with "TBROK: Both cpuset.cpu_exclusive and cpu_exclusive do not exist" on J/K
+        - LP: #1983659 cgroup / memcg_control from ubuntu_ltp_controllers failed on F (TBROK: 'tst_cgctl require' exited)
+        - LP: #1981654 io_control in ubuntu_ltp_controllers failed with ext2 on J / J-5.17arm64
+        - LP: #1973848 fs_fill in fs from ubuntu_ltp failed with ENOSPC when testing vfat on B-fips
+        - LP: #1955452 irq:irqbalance01 in ubuntu_ltp failed with "Heuristic: Detected 0 irq-cpu pairs have been dissallowed"
+        - LP: #1922819 pty03 from pty / cve-2020-14416 from cve fails on focal 5.8.0-49.55~20.04.1 host rumford (lowlatency only)
+      * This update is known to have the following issues:
+        - LP: #2025049 madvise11 in ubuntu_ltp_syscalls failed with 4.15 kernel
+        - LP: #2024180 dio04, dio10 from dio in ubuntu_ltp_stable failed with L-oracle BM.Standard2.52
+        - LP: #2024161 fs_fill in fs from ubuntu_ltp reports TBROK on XFS
+        - LP: #2023749 fanotify14 in ubuntu_ltp_syscalls failed with F-oracle (TFAIL: fanotify_init(tc->init.flags, O_RDONLY) failed: EINVAL (22))
+        - LP: #2023567 madvise11 in ubuntu_ltp_syscalls timeout with J-oracle
+        - LP: #2023566 openat04 in ubuntu_ltp_syscalls failed with J-oracle on EXT2, EXT3, EXT4, BTRFS (Setgid bit is set)
+        - LP: #2023564 creat09 in ubuntu_ltp_syscalls failed with J-oracle on XFS (Setgid bit is set)
+        - LP: #2023561 cgroup in ubuntu_ltp_controllers failed with J-oracle (TBROK: 'tst_cgctl require' exited)
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20220805
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Fri Aug 5 17:46:51 2022 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 ac1a3e40c5
+
+    Rebased on top of upstream head commit:
+    ac1a3e40c5 controllers: update cgroup_regression_test to use newer cgroup lib
+
+    Update Note:
+      * This update fixes the following issues:
+        - LP: #1980318 ubuntu_ltp_controllers memcg_subgroup_charge /
+          memcg_max_usage_in_bytes / memcg_usage_in_bytes starts failing
+          with LTP20220527 (Invalid argument)
+        - LP: #1949532 ubuntu_ltp_controllers tests failing on Impish
+          (already mounted or mount point busy)
+      * This update is known to have the following issues:
+        - LP: #1983533 ubuntu_ltp/cve-2021-4034 failed on F
+        - LP: #1983659 cgroup / memcg_control from ubuntu_ltp_controllers failed on F
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20220713
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Wed Jul 13 10:55:07 2022 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 6f88e0f6f1
+
+    Rebased on top of upstream head commit:
+    6f88e0f6 LTP 20220527
+
+    Update Note:
+      * This version fixes the following issues (at least):
+        - LP: #1968246 pty06 in pty of ubuntu_ltp failed on B-4.15 s390x / B-4.15 KVM
+        - LP: #1968247 pty07 in pty of ubuntu_ltp failed on B-4.15 s390x / B-4.15 KVM
+      * This version will cause the following failure:
+        - LP: #1980318 ubuntu_ltp_controllers memcg_subgroup_charge /
+          memcg_max_usage_in_bytes / memcg_usage_in_bytes starts failing with
+          LTP20220527 (Invalid argument)
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20211220
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Mon Dec 20 15:46:51 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 57d410a7c
+
+    Rebased on top of upstream head commit:
+    57d410a7c syscalls/dup202: make sure fds are not equal to ofd
+
+    Update Note:
+      * Update for Cascardo's fix for dup202 (lp:1955130)
+      * Move commit old commit messages to history
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20211108
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Mon Nov 8 12:36:02 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 2ac54d426
+
+    Rebased on top of upstream head commit:
+    2ac54d426 metadata: Ignore system macros
+
+    Local SAUCE patches:
+    867085cfd UBUNTU: SAUCE: Upstream head SHA1 9ce71152b
+    5855b681a UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+    a4b58ca1c UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+    d1c3d2930 UBUNTU: SAUCE: Upstream head SHA1 feb7725b2
+    7ec1717b1 UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+    c8cb62f6f UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    e86697a6d UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+
+    Update Note:
+      * Rebase krzk's fix for ioctl_sg01 on 64k ARM64 (lp:1946349)
+        - lib: memutils: include also available memory when polluting
+        - lib: memutils: respect minimum memory watermark when polluting memory
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20211008
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Fri Oct 8 14:41:35 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 9ce71152b
+
+    Rebased on top of upstream head commit:
+    9ce71152b open_posix: remove pthread_kill/6-1
+
+    5de0567bb UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+    bca4e4d5d UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+    5005304b4 UBUNTU: SAUCE: Upstream head SHA1 feb7725b2
+    ba5f13f4e UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+    e26fcd1c7 UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    36c8f1dc5 UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+
+    Update Note:
+      * The last rebase was accidentally targeting the same head
+        14aba5a32 with the previous one. Rebase this again to pull
+        in Krzysztof's commits that got dropped last cycle.
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210929
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Wed Sep 29 10:52:11 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+
+    Rebased on top of upstream head commit:
+    14aba5a32 runtest/cve: Fix wrong cve tag
+
+    Local SAUCE patches:
+    d6b9b3eee UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+    295608136 UBUNTU: SAUCE: Upstream head SHA1 feb7725b2
+    2ac915c47 UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+    21d0a7682 UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    28fbb08c0 UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+
+    Update Note:
+      Drop the following patches as they have been applied:
+        * UBUNTU: SAUCE: controllers: detect previous test failure on cgroup mounts
+        * UBUNTU: SAUCE: controllers/memcg_stress: fix order of process cleanup
+        * UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+        * UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210906
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Mon Sep 6 11:52:08 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 14aba5a32
+
+    Rebased on top of upstream head commit:
+    14aba5a32 (upstream/master, master) runtest/cve: Fix wrong cve tag
+
+    Local SAUCE patches:
+    048ce974b UBUNTU: SAUCE: Upstream head SHA1 feb7725b2
+    2664e283e UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+    31e629cd4 UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    8f6c32988 UBUNTU: SAUCE: controllers: detect previous test failure on cgroup mounts
+    f7a45445c UBUNTU: SAUCE: controllers/memcg_stress: fix order of process cleanup
+    c92963bff UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+    537ebe425 UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+    8d9bd3ac2 UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Update Note:
+      Drop the following patches as they have been applied:
+        * UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+        * UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+        * UBUNTU: SAUCE: controllers/memcg: document non-hierarchical on v5.11
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210827
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Fri Aug 27 18:36:21 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 feb7725b2
+
+    Rebased upon upstream head commit:
+    feb7725b2 doc: TST_MNTPOINT should be full path
+
+    Local SAUCE patches:
+    09ac63d08 UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+    ce2c8d709 UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+    0f80148a9 UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+    82db8968f UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    2a480e65c UBUNTU: SAUCE: controllers: detect previous test failure on cgroup mounts
+    323766261 UBUNTU: SAUCE: controllers/memcg_stress: fix order of process cleanup
+    d64027aff UBUNTU: SAUCE: controllers/memcg: document non-hierarchical on v5.11
+    0a6ae7fbe UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+    f8afcf649 UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+    c4e21d9a6 UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Update Note:
+      Merge krzk's commits pending in LTP upstream:
+        * https://lists.linux.it/pipermail/ltp/2021-August/024690.html
+        * https://lists.linux.it/pipermail/ltp/2021-August/024689.html
+      Drop the following patches as they have been applied:
+        * UBUNTU: SAUCE: include/tst_pid.h: fix language typo (subtraction)
+        * UBUNTU: SAUCE: tst_pid.c: fix fork failure on small memory systems
+        * UBUNTU: SAUCE: syscalls/msgstress03: fix fork failure on small memory systems
+        * UBUNTU: SAUCE: syscalls/msgstress: tune limit of processes for small machines
+      Drop the following patches as they have been resubmitted:
+        * UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+        * UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210816
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Mon Aug 16 23:03:02 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 df1d41e19
+
+    Rebased upon upstream head commit:
+    df1d41e19 syscalls/sysfs: remove sysfs06
+
+    Local SAUCE patches:
+    f277cc0ed UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+    162503f73 UBUNTU: SAUCE: controllers: detect previous test failure on cgroup mounts
+    fd94449c0 UBUNTU: SAUCE: controllers/memcg_stress: fix order of process cleanup
+    be214b6a2 UBUNTU: SAUCE: controllers/memcg: document non-hierarchical on v5.11
+    656d7cbcd UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+    7f2f0d850 UBUNTU: SAUCE: syscalls/msgstress: tune limit of processes for small machines
+    f8b77f89e UBUNTU: SAUCE: syscalls/msgstress03: fix fork failure on small memory systems
+    d5317864c UBUNTU: SAUCE: tst_pid.c: fix fork failure on small memory systems
+    bcbc710d9 UBUNTU: SAUCE: include/tst_pid.h: fix language typo (subtraction)
+    09dd70868 UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+    ef8c44aaf UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+    9df9f1fd1 UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+    48878018d UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Update Note:
+      Merge krzk's commits pending in LTP upstream:
+        * https://lists.linux.it/pipermail/ltp/2021-August/024460.html
+        * https://lists.linux.it/pipermail/ltp/2021-August/024461.html
+        * https://lists.linux.it/pipermail/ltp/2021-August/024463.html
+        * https://lists.linux.it/pipermail/ltp/2021-August/024464.html
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210722
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Thu Jul 22 14:00:05 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 ba21e4df2
+
+    Rebased upon upstream head commit:
+    ba21e4df2 testcase/network: Remove useless MAKE_TARGETS
+
+    Local SAUCE patches:
+    bbd1ff053 UBUNTU: SAUCE: controllers: detect previous test failure on cgroup mounts
+    810fa1f72 UBUNTU: SAUCE: controllers/memcg_stress: fix order of process cleanup
+    7f8d952c7 UBUNTU: SAUCE: controllers/memcg: document non-hierarchical on v5.11
+    b74c2f613 UBUNTU: SAUCE: controllers/memcg: check status of commands using interface
+    38e463a01 UBUNTU: SAUCE: controllers/memcg: fail early to avoid possible false-positives
+    8686b7d23 UBUNTU: SAUCE: controllers/memcg: fix memcg_stat_test on two node machines
+    c5f443f45 UBUNTU: SAUCE: controllers/memcg: account per-node kernel memory
+    9f0c993d4 UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+    a0b0aa99a UBUNTU: SAUCE: ltp_tpci.c: Add release operation before allocation
+    8ccaa5ed3 UBUNTU: SAUCE: syscalls/msgstress: tune limit of processes for small machines
+    777d0d9c4 UBUNTU: SAUCE: syscalls/msgstress03: fix fork failure on small memory systems
+    8aafd5ac9 UBUNTU: SAUCE: tst_pid.c: fix fork failure on small memory systems
+    4fdd1fdd4 UBUNTU: SAUCE: include/tst_pid.h: fix language typo (subtraction)
+    7ab3a98c9 UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+    138391328 UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+    8f95b588a UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+    c0b2be30d UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Update Note:
+      Merge krzk's commits pending in LTP upstream:
+        * https://lists.linux.it/pipermail/ltp/2021-July/023989.html
+        * https://lists.linux.it/pipermail/ltp/2021-July/023987.html
+        * https://lists.linux.it/pipermail/ltp/2021-July/023804.html
+        * https://lists.linux.it/pipermail/ltp/2021-July/023808.html
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+
+
+* VERSION_CANONICAL = 20210720
+commit 34c0849f338e6f5b8326843ddc5aa4652bfde94b
+Author: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Date:   Wed Jul 14 13:40:12 2021 +0800
+
+    UBUNTU: SAUCE: Upstream head SHA1 0713762b2dbcf1
+
+    Rebased upon upstream head commit:
+    0713762b2 epoll_pwait: Add test for epoll_pwait03
+
+    Local SAUCE patches:
+    dcf382315 UBUNTU: SAUCE: ltp_tpci.c: Add release operation before allocation
+    c582955ea UBUNTU: SAUCE: syscalls/msgstress: tune limit of processes for small machines
+    5aa6456e4 UBUNTU: SAUCE: syscalls/msgstress03: fix fork failure on small memory systems
+    c92118404 UBUNTU: SAUCE: tst_pid.c: fix fork failure on small memory systems
+    ffa4ea57d UBUNTU: SAUCE: include/tst_pid.h: fix language typo (subtraction)
+    3c47d8e7c UBUNTU: SAUCE: controllers/cpuacct: fix rmdir failures on early test abort
+    fbd912884 UBUNTU: SAUCE: controllers/cpuacct: skip cpuacct_100_100 on small memory systems
+    21b1b88a5 UBUNTU: SAUCE: lib: memutils: don't pollute entire system memory to avoid OoM
+    79372ca73 UBUNTU: SAUCE: device-drivers/cpufreq_boost: skip test on virtual machines
+
+    Update note:
+      * Drop the following patches as they have been applied:
+          -  UBUNTU: SAUCE: controllers/memcg: offset kernel memory
+          -  UBUNTU: SAUCE: controllers/memcg: increase memory limit in subgroup charge
+          -  UBUNTU: SAUCE: controllers/memcg: accept non-zero max_usage_in_bytes after reset
+          -  UBUNTU: SAUCE: controllers/memcg: accept range of usage_in_bytes
+          -  UBUNTU: SAUCE: controllers/memcg: accept range of max_usage_in_bytes
+
+    Signed-off-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
